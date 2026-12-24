@@ -601,6 +601,27 @@ void main() {
       expect(tester.card('A').bottom, closeTo(tester.card('B').top - 8, .5));
     });
 
+    for (final (width, scale, below) in const [(320.0, 1.3, true), (320.0, 1.0, false), (390.0, 1.3, false)]) {
+      testWidgets('the button sits ${below ? 'below' : 'beside'} the text at $width, text x$scale', (tester) async {
+        tester.view.physicalSize = Size(width, 640);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(
+          app(controller: toasts, media: (data) => data.copyWith(textScaler: TextScaler.linear(scale))),
+        );
+        toasts.show(
+          Chime(
+            title: 'Not delivered',
+            message: 'We put it back',
+            action: ChimeAction(label: 'View', onPressed: () {}),
+          ),
+        );
+        await tester.settle();
+        final button = tester.getTopLeft(find.text('View')).dy;
+        expect(button > tester.getBottomLeft(find.text('We put it back')).dy, below);
+      });
+    }
+
     for (final size in const [Size(280, 560), Size(320, 568), Size(844, 390), Size(1280, 800)]) {
       testWidgets('fits ${size.width.toInt()}x${size.height.toInt()} at the largest text', (tester) async {
         tester.view.physicalSize = size;

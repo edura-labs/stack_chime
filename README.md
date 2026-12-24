@@ -385,7 +385,7 @@ The defaults below are for light mode. `ChimeStyle.dark` has its own colours and
 - Screen readers get Dismiss and Show all actions on the card.
 - With a keyboard, F8 moves into the stack and back, Tab moves through it and Escape dismisses the focused toast.
 - Buttons are at least 48 by 48. The default colours meet WCAG AA contrast in light and dark mode.
-- Large text wraps, and the buttons move below it. A list taller than the screen scrolls.
+- Large text wraps, and the buttons move below it, sooner on a narrow screen. A list taller than the screen scrolls.
 - Layout and swipes follow right-to-left text.
 - With reduced motion on, cards fade in place. Nothing slides, springs or spins.
 

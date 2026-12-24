@@ -9,4 +9,5 @@ First release.
 - Update a toast in place by id, or follow a future from loading to its result.
 - Queue or drop toasts past a limit.
 - Style through a theme extension, per app or per toast, or build the whole card yourself.
+- Buttons move below the text when large text or a narrow screen leaves too little room beside it.
 - Works under MaterialApp, CupertinoApp and WidgetsApp, on every Flutter platform.

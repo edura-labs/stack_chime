@@ -21,8 +21,9 @@ class _DefaultCard extends StatelessWidget {
     final endPad = rtl ? padding.left : padding.right;
     final action = chime.action;
     final hasButtons = action != null || showClose;
-    // Large text needs the whole width, so the buttons go below it.
-    final below = hasButtons && MediaQuery.textScalerOf(context).scale(16) > 22;
+    // Large text needs the whole width, so the buttons go below it. A narrow screen gets there sooner.
+    final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
+    final below = hasButtons && (scale > 1.375 || MediaQuery.sizeOf(context).width / scale < 280);
     final spacing = style.spacing!;
 
     final buttons = [
