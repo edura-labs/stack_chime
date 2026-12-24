@@ -4,3 +4,4 @@ coverage/
 tool/
 test/goldens/
 doc/*_dark.webp
+.vscode/
