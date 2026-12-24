@@ -33,7 +33,16 @@ jobs:
         run: |
           set -o pipefail
           flutter analyze | tee analyze.txt || { grep '•' analyze.txt | sed 's/^ */::error::/'; exit 1; }
-      - run: flutter test --exclude-tags golden
+      - run: flutter test --exclude-tags golden --file-reporter json:tests.json
+      - name: Name the tests that failed
+        if: failure() && hashFiles('tests.json') != ''
+        run: |
+          jq -rs '
+            (map(select(.type == "testStart") | {key: (.test.id | tostring), value: .test.name}) | from_entries) as $names
+            | (map(select(.type == "print" or .type == "error")) | group_by(.testID)[]
+              | select(any(.type == "error"))
+              | "::error title=\($names[.[0].testID | tostring])::" + (map(.message // .error) | join("\n") | .[0:1500] | gsub("%"; "%25") | gsub("\r?\n"; "%0A")))
+          ' tests.json
       - run: flutter test
         working-directory: example
       - name: Score the package as pub.dev does
@@ -42,6 +51,7 @@ jobs:
           dart pub global activate pana
           dart pub global run pana --no-warning --exit-code-threshold 0 . | tee pana.txt | tail -60
           echo "::notice::$(grep Points pana.txt)"
+          grep -A 12 '\[[x~]\]' pana.txt | head -40 | jq -Rrs '"::notice title=Points lost::" + (gsub("%"; "%25") | gsub("\n"; "%0A"))'
       - name: Build the example for the web with WebAssembly
         if: matrix.name == 'stable'
         working-directory: example
