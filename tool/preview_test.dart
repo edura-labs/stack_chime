@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 // Draws the README's animated previews:
 //   flutter test tool/preview_test.dart && sh tool/preview.sh
 import 'dart:io';

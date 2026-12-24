@@ -243,6 +243,18 @@ MaterialApp(
 );
 ```
 
+### With material_ui or cupertino_ui
+
+Newer Flutter versions move Material and Cupertino into packages of their own. Toasts work under those apps too, but this
+package reads only the themes that ship with Flutter. Pass the look through the options instead:
+
+```dart
+StackChimeOptions packaged(Brightness brightness) => StackChimeOptions(
+  brightness: brightness,
+  style: const ChimeStyle(titleStyle: TextStyle(fontFamily: 'Inter')),
+);
+```
+
 ### Motion
 
 Cards move on a spring. Use another `SpringDescription`, or set it to null to use durations and curves.
@@ -319,6 +331,7 @@ One toast. Give it a title, a message or a builder.
 | `haptic` | `ChimeHaptic` | `none` | `none`, `selection`, `light`, `medium` or `heavy` |
 | `motion` | `ChimeMotion` | see below | Spring, durations and curves |
 | `labels` | `ChimeLabels` | English | Words for screen readers |
+| `brightness` | `Brightness?` | your theme's, then the device's | Picks the light or dark default style |
 | `style` | `ChimeStyle?` | none | Overrides parts of the theme's style |
 | `builder` | `ChimeBuilder?` | none | Builds every card that has no builder of its own |
 | `onShown` | `void Function(String id, Chime chime)?` | none | Runs when a toast reaches the screen |

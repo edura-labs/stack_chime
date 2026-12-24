@@ -36,6 +36,12 @@ jobs:
       - run: flutter test --exclude-tags golden
       - run: flutter test
         working-directory: example
+      - name: Score the package as pub.dev does
+        if: matrix.name == 'stable'
+        run: |
+          dart pub global activate pana
+          dart pub global run pana --no-warning --exit-code-threshold 0 . | tee pana.txt | tail -60
+          echo "::notice::$(grep Points pana.txt)"
       - name: Build the example for the web with WebAssembly
         if: matrix.name == 'stable'
         working-directory: example

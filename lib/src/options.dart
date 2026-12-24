@@ -128,6 +128,7 @@ class StackChimeOptions {
     this.haptic = ChimeHaptic.none,
     this.motion = const ChimeMotion(),
     this.labels = const ChimeLabels(),
+    this.brightness,
     this.style,
     this.builder,
     this.onShown,
@@ -213,6 +214,11 @@ class StackChimeOptions {
 
   /// The words screen readers hear.
   final ChimeLabels labels;
+
+  /// Whether the default style is the light or the dark one. When null, it follows the app's theme, then the device.
+  ///
+  /// Set it when the app's theme comes from another package, such as `material_ui`, which can't be read from here.
+  final Brightness? brightness;
 
   /// Overrides parts of the theme's style.
   final ChimeStyle? style;

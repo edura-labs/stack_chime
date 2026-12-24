@@ -9,9 +9,12 @@ import 'dart:collection';
 import 'dart:math' as math;
 import 'dart:ui' show ImageFilter, PathMetric, lerpDouble;
 
+// The library reads the themes that ship with Flutter, so it works without another package on every supported version.
+// ignore: deprecated_member_use
 import 'package:flutter/cupertino.dart' show CupertinoTheme;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart' show ColorScheme, Theme, ThemeExtension;
 import 'package:flutter/physics.dart';
 import 'package:flutter/rendering.dart';

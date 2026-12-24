@@ -421,9 +421,10 @@ class _StackChimeState extends State<StackChime> with TickerProviderStateMixin {
   ChimeStyle _baseStyle(BuildContext context) {
     final material = context.findAncestorWidgetOfExactType<Theme>() != null;
     final theme = Theme.of(context);
-    final brightness = material
-        ? theme.brightness
-        : CupertinoTheme.maybeBrightnessOf(context) ?? MediaQuery.platformBrightnessOf(context);
+    final brightness = _options.brightness ??
+        (material
+            ? theme.brightness
+            : CupertinoTheme.maybeBrightnessOf(context) ?? MediaQuery.platformBrightnessOf(context));
     return (brightness == Brightness.dark ? ChimeStyle.dark : ChimeStyle.light)
         .merge(theme.extension<ChimeStyle>())
         .merge(_options.style);

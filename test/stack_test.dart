@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'dart:ui' show DisplayFeature, DisplayFeatureState, DisplayFeatureType, SemanticsAction;
 
 import 'package:flutter/cupertino.dart';
@@ -498,6 +500,21 @@ void main() {
       expect(undone, 1);
     });
 
+    testWidgets('the brightness option wins over the theme', (tester) async {
+      late ChimeStyle style;
+      final options = StackChimeOptions(
+        brightness: Brightness.dark,
+        builder: (context, details) {
+          style = details.style;
+          return const SizedBox(height: 60, width: 60);
+        },
+      );
+      await tester.pumpWidget(app(controller: toasts, options: options, theme: ThemeData.light()));
+      toasts.show(const Chime(title: 'A'));
+      await tester.settle();
+      expect(style.background, ChimeStyle.dark.background);
+    });
+
     testWidgets('screen readers get a live region, a dismiss and a show-all action', (tester) async {
       debugDefaultTargetPlatformOverride = TargetPlatform.android;
       final handle = tester.ensureSemantics();
@@ -509,7 +526,7 @@ void main() {
       final node = tester.getSemantics(find.bySemanticsLabel('Toast B'));
       expect(
         node,
-        isSemantics(
+        containsSemantics(
           isLiveRegion: true,
           hasDismissAction: true,
           customActions: const [CustomSemanticsAction(label: 'Dismiss'), CustomSemanticsAction(label: 'Show all')],

@@ -1,5 +1,5 @@
 // Every Dart sample in the README, compiled. readme_test.dart checks that the two match.
-// ignore_for_file: avoid_print, unused_element
+// ignore_for_file: deprecated_member_use, unused_element
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -122,6 +122,11 @@ Widget dark(ColorScheme light, ColorScheme dark) => MaterialApp(
       darkTheme: ThemeData(colorScheme: dark, extensions: [ChimeStyle.fromColorScheme(dark)]),
       builder: (context, child) => StackChime(child: child!),
       home: const HomePage(),
+    );
+
+StackChimeOptions packaged(Brightness brightness) => StackChimeOptions(
+      brightness: brightness,
+      style: const ChimeStyle(titleStyle: TextStyle(fontFamily: 'Inter')),
     );
 
 const curves = StackChimeOptions(
