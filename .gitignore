@@ -1,0 +1,9 @@
+.dart_tool/
+build/
+pubspec.lock
+coverage/
+.idea/
+*.iml
+.flutter-plugins*
+.DS_Store
+test/**/failures/

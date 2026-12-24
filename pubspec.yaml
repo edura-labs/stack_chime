@@ -1,0 +1,44 @@
+name: stack_chime
+description: >-
+  Stacking toast notifications for Flutter. Expand, swipe, pause and update them in place, with full control over
+  layout, motion and theming.
+version: 0.1.0
+homepage: https://github.com/edura-labs/stack_chime
+repository: https://github.com/edura-labs/stack_chime
+issue_tracker: https://github.com/edura-labs/stack_chime/issues
+topics:
+  - toast
+  - snackbar
+  - notification
+  - overlay
+  - ui
+
+environment:
+  sdk: ^3.6.0
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_lints: ">=5.0.0 <7.0.0"
+  flutter_test:
+    sdk: flutter
+  leak_tracker_flutter_testing: any
+
+platforms:
+  android:
+  ios:
+  linux:
+  macos:
+  web:
+  windows:
+
+screenshots:
+  - description: Three toasts stack up, then a drag opens them into a list.
+    path: doc/stack_light.webp
+  - description: Each toast is swiped away and the next one comes forward.
+    path: doc/swipe_light.webp
+  - description: A loading toast turns into a success toast.
+    path: doc/update_light.webp
