@@ -125,6 +125,9 @@ toasts.show(const Chime(title: 'Sync failed', kind: ChimeKind.error));
 
 Toasts shown before the first frame wait until `StackChime` is on screen.
 
+With a context, `StackChime.of(context)` returns the nearest controller. `StackChime.maybeOf(context)` returns null when
+there is none.
+
 ### Loading to success
 
 `track` follows a future with one toast. It returns the future's own result, and passes its error on.
@@ -208,6 +211,8 @@ toasts.show(
 ```
 
 To use one card for every toast, set `StackChimeOptions.builder`.
+
+The builder's `ChimeDetails` carries `id`, `chime`, `controller`, `style`, `index`, `count` and `isExpanded`.
 
 ### Theming
 
@@ -341,7 +346,7 @@ One toast. Give it a title, a message or a builder.
 
 | Option | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `spring` | `SpringDescription?` | mass 1, stiffness 420, damping 36 | Moves cards in, open, closed and back. Null uses the values below |
+| `spring` | `SpringDescription?` | `ChimeMotion.defaultSpring`: mass 1, stiffness 420, damping 36 | Moves cards in, open, closed and back. Null uses the values below |
 | `enterDuration`, `enterCurve` | `Duration`, `Curve` | 360 ms, `easeOutCubic` | Entering, without a spring |
 | `moveDuration`, `moveCurve` | `Duration`, `Curve` | 300 ms, `easeInOutCubic` | Opening, closing and settling, without a spring |
 | `exitDuration`, `exitCurve` | `Duration`, `Curve` | 200 ms, `easeIn` | Leaving, always |
@@ -349,6 +354,12 @@ One toast. Give it a title, a message or a builder.
 ### ChimeStyle
 
 The defaults below are for light mode. `ChimeStyle.dark` has its own colours and shadow.
+
+`Chime` and `ChimeStyle` have `copyWith`, to change a few values and keep the rest:
+
+```dart
+final style = ChimeStyle.dark.copyWith(minHeight: 64);
+```
 
 | Option | Type | Default | What it does |
 | --- | --- | --- | --- |
