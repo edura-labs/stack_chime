@@ -62,7 +62,7 @@ class _StackChimeState extends State<StackChime> with TickerProviderStateMixin {
   final _slots = <_Slot>[];
   final _said = Expando<Object>();
   final _touches = <int>{};
-  late final _stage = _Stage(this);
+  late final _Stage _stage;
   late final AppLifecycleListener _lifecycle;
   StackChimeController? _own;
   late StackChimeController _controller;
@@ -80,6 +80,7 @@ class _StackChimeState extends State<StackChime> with TickerProviderStateMixin {
   @override
   void initState() {
     super.initState();
+    _stage = _Stage(this);
     _controller = widget.controller ?? (_own = StackChimeController());
     _controller
       ..addListener(_sync)
