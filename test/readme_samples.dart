@@ -86,6 +86,8 @@ const limits = StackChimeOptions(
   overflow: ChimeOverflow.queue,
 );
 
+final style = ChimeStyle.dark.copyWith(minHeight: 64);
+
 void card() {
   toasts.show(
     Chime(
