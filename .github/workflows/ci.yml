@@ -47,12 +47,14 @@ jobs:
         working-directory: example
       - name: Score the package as pub.dev does
         if: matrix.name == 'stable'
+        shell: bash
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq webp
           dart pub global activate pana
-          dart pub global run pana --no-warning --exit-code-threshold 0 . | tee pana.txt | tail -60
+          dart pub global run pana --no-warning --exit-code-threshold 0 . | tee pana.txt | tail -60 || lost=1
           echo "::notice::$(grep Points pana.txt)"
-          grep -A 12 '\[[x~]\]' pana.txt | head -40 | jq -Rrs '"::notice title=Points lost::" + (gsub("%"; "%25") | gsub("\n"; "%0A"))'
+          grep -A 12 '\[[x~]\]' pana.txt | head -40 | jq -Rrs '"::notice title=Points lost::" + (gsub("%"; "%25") | gsub("\n"; "%0A"))' || true
+          exit ${lost:-0}
       - name: Build the example for the web with WebAssembly
         if: matrix.name == 'stable'
         working-directory: example
