@@ -181,3 +181,11 @@ void after(BuildContext context, void Function() restore) {
     ),
   );
 }
+
+const icons = ChimeStyle(
+  icons: {
+    ChimeKind.success: Icon(Icons.check_circle),
+    ChimeKind.loading: SizedBox.square(dimension: 22, child: CircularProgressIndicator.adaptive(strokeWidth: 2)),
+  },
+  closeIcon: Icon(Icons.close),
+);

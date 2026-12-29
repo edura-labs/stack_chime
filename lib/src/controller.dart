@@ -147,15 +147,20 @@ class StackChimeController extends ChangeNotifier {
       ? null
       : chime.duration ?? (chime.action == null ? _options.duration : _options.actionDuration);
 
-  void _attach(StackChimeOptions options) {
+  /// The one that shows the toasts. A new one takes over before the old one is disposed.
+  Object? _host;
+
+  void _attach(Object host, StackChimeOptions options) {
+    _host = host;
     _options = options;
     _holds.remove(_Hold.detached);
     _fill();
     _active.forEach(_start);
   }
 
-  void _detach() {
-    if (_disposed) return;
+  void _detach(Object host) {
+    if (_disposed || _host != host) return;
+    _host = null;
     _holds
       ..clear()
       ..add(_Hold.detached);

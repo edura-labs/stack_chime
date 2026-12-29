@@ -8,8 +8,8 @@ motion and theming.
 
 | Stack and open | Swipe away | Update in place |
 | --- | --- | --- |
-| ![Three toasts stack up, then a drag opens them into a list](https://raw.githubusercontent.com/edura-labs/stack_chime/main/doc/stack_light.webp) | ![Each toast is swiped to the side and the next one comes forward](https://raw.githubusercontent.com/edura-labs/stack_chime/main/doc/swipe_light.webp) | ![A loading toast turns into a success toast](https://raw.githubusercontent.com/edura-labs/stack_chime/main/doc/update_light.webp) |
-| ![The same stack in dark mode](https://raw.githubusercontent.com/edura-labs/stack_chime/main/doc/stack_dark.webp) | ![The same swipes in dark mode](https://raw.githubusercontent.com/edura-labs/stack_chime/main/doc/swipe_dark.webp) | ![The same update in dark mode](https://raw.githubusercontent.com/edura-labs/stack_chime/main/doc/update_dark.webp) |
+| <img alt="Three toasts stack up, then a drag opens them into a list" width="240" src="https://raw.githubusercontent.com/edura-labs/stack_chime/main/doc/stack_light.webp"> | <img alt="Each toast is swiped to the side and the next one comes forward" width="240" src="https://raw.githubusercontent.com/edura-labs/stack_chime/main/doc/swipe_light.webp"> | <img alt="A loading toast turns into a success toast" width="240" src="https://raw.githubusercontent.com/edura-labs/stack_chime/main/doc/update_light.webp"> |
+| <img alt="Three toasts stack up, then a drag opens them into a list, in dark mode" width="240" src="https://raw.githubusercontent.com/edura-labs/stack_chime/main/doc/stack_dark.webp"> | <img alt="Each toast is swiped to the side and the next one comes forward, in dark mode" width="240" src="https://raw.githubusercontent.com/edura-labs/stack_chime/main/doc/swipe_dark.webp"> | <img alt="A loading toast turns into a success toast, in dark mode" width="240" src="https://raw.githubusercontent.com/edura-labs/stack_chime/main/doc/update_dark.webp"> |
 
 - [Features](#features)
 - [Platforms and versions](#platforms-and-versions)
@@ -260,6 +260,21 @@ StackChimeOptions packaged(Brightness brightness) => StackChimeOptions(
 );
 ```
 
+### Your own icons
+
+Set them once for every toast. An `Icon` gets the colour of the kind and the `iconSize`. Here the spinner follows the
+platform:
+
+```dart
+const icons = ChimeStyle(
+  icons: {
+    ChimeKind.success: Icon(Icons.check_circle),
+    ChimeKind.loading: SizedBox.square(dimension: 22, child: CircularProgressIndicator.adaptive(strokeWidth: 2)),
+  },
+  closeIcon: Icon(Icons.close),
+);
+```
+
 ### Motion
 
 Cards move on a spring. Use another `SpringDescription`, or set it to null to use durations and curves.
@@ -370,11 +385,14 @@ final style = ChimeStyle.dark.copyWith(minHeight: 64);
 | `blur` | `double?` | `0` | Blurs the page behind the card. Use it with a see-through fill |
 | `padding` | `EdgeInsetsGeometry?` | 16 across, 14 down | Space inside the card |
 | `spacing` | `double?` | `12` | Space between the icon and the text |
+| `textSpacing` | `double?` | `2` | Space between the title and the message |
 | `minHeight` | `double?` | `52` | The shortest a card can be |
 | `iconSize` | `double?` | `22` | The icon's size |
+| `icons` | `Map<ChimeKind, Widget>?` | drawn for you | Your own icon for any kind |
 | `titleStyle`, `messageStyle`, `actionStyle` | `TextStyle?` | 15, 14 and 15 point | Merged with your app's text style |
 | `infoColor`, `successColor`, `warningColor`, `errorColor`, `loadingColor` | `Color?` | one each | The icon's colour for each kind |
-| `closeColor` | `Color?` | grey | The close button |
+| `closeColor`, `closeSize` | `Color?`, `double?` | grey, `18` | The cross on the close button |
+| `closeIcon` | `Widget?` | drawn for you | Your own icon for the close button |
 | `focusColor` | `Color?` | blue | The ring around whatever has keyboard focus |
 
 ### StackChimeController

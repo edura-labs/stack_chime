@@ -17,7 +17,7 @@ class ExampleApp extends StatefulWidget {
 
 class _ExampleAppState extends State<ExampleApp> {
   bool _top = false;
-  bool _dark = false;
+  bool _dark = WidgetsBinding.instance.platformDispatcher.platformBrightness == Brightness.dark;
   bool _rtl = false;
   bool _glass = false;
 

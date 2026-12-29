@@ -15,8 +15,10 @@ class ChimeStyle extends ThemeExtension<ChimeStyle> {
     this.blur,
     this.padding,
     this.spacing,
+    this.textSpacing,
     this.minHeight,
     this.iconSize,
+    this.icons,
     this.titleStyle,
     this.messageStyle,
     this.actionStyle,
@@ -26,6 +28,8 @@ class ChimeStyle extends ThemeExtension<ChimeStyle> {
     this.errorColor,
     this.loadingColor,
     this.closeColor,
+    this.closeIcon,
+    this.closeSize,
     this.focusColor,
   });
 
@@ -59,6 +63,7 @@ class ChimeStyle extends ThemeExtension<ChimeStyle> {
     blur: 0,
     padding: EdgeInsetsDirectional.symmetric(horizontal: 16, vertical: 14),
     spacing: 12,
+    textSpacing: 2,
     minHeight: 52,
     iconSize: 22,
     titleStyle: TextStyle(color: Color(0xFF14181F), fontSize: 15, height: 1.3, fontWeight: FontWeight.w600),
@@ -70,6 +75,7 @@ class ChimeStyle extends ThemeExtension<ChimeStyle> {
     errorColor: Color(0xFFB91C1C),
     loadingColor: Color(0xFF4B5563),
     closeColor: Color(0xFF4B5563),
+    closeSize: 18,
     focusColor: Color(0xFF1D4ED8),
   );
 
@@ -84,6 +90,7 @@ class ChimeStyle extends ThemeExtension<ChimeStyle> {
     blur: 0,
     padding: EdgeInsetsDirectional.symmetric(horizontal: 16, vertical: 14),
     spacing: 12,
+    textSpacing: 2,
     minHeight: 52,
     iconSize: 22,
     titleStyle: TextStyle(color: Color(0xFFF4F6FA), fontSize: 15, height: 1.3, fontWeight: FontWeight.w600),
@@ -95,6 +102,7 @@ class ChimeStyle extends ThemeExtension<ChimeStyle> {
     errorColor: Color(0xFFFCA5A5),
     loadingColor: Color(0xFFB9C0CC),
     closeColor: Color(0xFFB9C0CC),
+    closeSize: 18,
     focusColor: Color(0xFF93C5FD),
   );
 
@@ -119,11 +127,19 @@ class ChimeStyle extends ThemeExtension<ChimeStyle> {
   /// Space between the icon, the text and the buttons.
   final double? spacing;
 
+  /// Space between the title and the message.
+  final double? textSpacing;
+
   /// The least height of a card.
   final double? minHeight;
 
   /// The icon's size.
   final double? iconSize;
+
+  /// Icons to use in place of the built-in ones, by kind. They get the kind's colour and [iconSize] from an [IconTheme].
+  ///
+  /// Kinds that are left out keep theirs. [Chime.icon] wins over these.
+  final Map<ChimeKind, Widget>? icons;
 
   /// The title's text style.
   final TextStyle? titleStyle;
@@ -152,6 +168,12 @@ class ChimeStyle extends ThemeExtension<ChimeStyle> {
   /// The close button's colour.
   final Color? closeColor;
 
+  /// Replaces the cross on the close button. It gets [closeColor] and [closeSize] from an [IconTheme].
+  final Widget? closeIcon;
+
+  /// The size of the cross on the close button.
+  final double? closeSize;
+
   /// The outline around the card or button that has keyboard focus.
   final Color? focusColor;
 
@@ -175,8 +197,10 @@ class ChimeStyle extends ThemeExtension<ChimeStyle> {
           blur: other.blur,
           padding: other.padding,
           spacing: other.spacing,
+          textSpacing: other.textSpacing,
           minHeight: other.minHeight,
           iconSize: other.iconSize,
+          icons: other.icons == null ? null : {...?icons, ...other.icons!},
           titleStyle: titleStyle?.merge(other.titleStyle) ?? other.titleStyle,
           messageStyle: messageStyle?.merge(other.messageStyle) ?? other.messageStyle,
           actionStyle: actionStyle?.merge(other.actionStyle) ?? other.actionStyle,
@@ -186,6 +210,8 @@ class ChimeStyle extends ThemeExtension<ChimeStyle> {
           errorColor: other.errorColor,
           loadingColor: other.loadingColor,
           closeColor: other.closeColor,
+          closeIcon: other.closeIcon,
+          closeSize: other.closeSize,
           focusColor: other.focusColor,
         );
 
@@ -198,8 +224,10 @@ class ChimeStyle extends ThemeExtension<ChimeStyle> {
     double? blur,
     EdgeInsetsGeometry? padding,
     double? spacing,
+    double? textSpacing,
     double? minHeight,
     double? iconSize,
+    Map<ChimeKind, Widget>? icons,
     TextStyle? titleStyle,
     TextStyle? messageStyle,
     TextStyle? actionStyle,
@@ -209,6 +237,8 @@ class ChimeStyle extends ThemeExtension<ChimeStyle> {
     Color? errorColor,
     Color? loadingColor,
     Color? closeColor,
+    Widget? closeIcon,
+    double? closeSize,
     Color? focusColor,
   }) =>
       ChimeStyle(
@@ -219,8 +249,10 @@ class ChimeStyle extends ThemeExtension<ChimeStyle> {
         blur: blur ?? this.blur,
         padding: padding ?? this.padding,
         spacing: spacing ?? this.spacing,
+        textSpacing: textSpacing ?? this.textSpacing,
         minHeight: minHeight ?? this.minHeight,
         iconSize: iconSize ?? this.iconSize,
+        icons: icons ?? this.icons,
         titleStyle: titleStyle ?? this.titleStyle,
         messageStyle: messageStyle ?? this.messageStyle,
         actionStyle: actionStyle ?? this.actionStyle,
@@ -230,6 +262,8 @@ class ChimeStyle extends ThemeExtension<ChimeStyle> {
         errorColor: errorColor ?? this.errorColor,
         loadingColor: loadingColor ?? this.loadingColor,
         closeColor: closeColor ?? this.closeColor,
+        closeIcon: closeIcon ?? this.closeIcon,
+        closeSize: closeSize ?? this.closeSize,
         focusColor: focusColor ?? this.focusColor,
       );
 
@@ -244,8 +278,10 @@ class ChimeStyle extends ThemeExtension<ChimeStyle> {
           blur: lerpDouble(blur, other.blur, t),
           padding: EdgeInsetsGeometry.lerp(padding, other.padding, t),
           spacing: lerpDouble(spacing, other.spacing, t),
+          textSpacing: lerpDouble(textSpacing, other.textSpacing, t),
           minHeight: lerpDouble(minHeight, other.minHeight, t),
           iconSize: lerpDouble(iconSize, other.iconSize, t),
+          icons: t < .5 ? icons : other.icons,
           titleStyle: TextStyle.lerp(titleStyle, other.titleStyle, t),
           messageStyle: TextStyle.lerp(messageStyle, other.messageStyle, t),
           actionStyle: TextStyle.lerp(actionStyle, other.actionStyle, t),
@@ -255,6 +291,8 @@ class ChimeStyle extends ThemeExtension<ChimeStyle> {
           errorColor: Color.lerp(errorColor, other.errorColor, t),
           loadingColor: Color.lerp(loadingColor, other.loadingColor, t),
           closeColor: Color.lerp(closeColor, other.closeColor, t),
+          closeIcon: t < .5 ? closeIcon : other.closeIcon,
+          closeSize: lerpDouble(closeSize, other.closeSize, t),
           focusColor: Color.lerp(focusColor, other.focusColor, t),
         );
 }

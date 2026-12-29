@@ -680,4 +680,45 @@ void main() {
     await tester.pump(const Duration(milliseconds: 60));
     expect(tester.card('A').bottom, closeTo(584, .5));
   });
+
+  testWidgets('the style replaces the icons and the close button', (tester) async {
+    final controller = StackChimeController();
+    addTearDown(controller.dispose);
+    await tester.pumpWidget(
+      app(
+        controller: controller,
+        options: const StackChimeOptions(
+          closeButton: ChimeCloseButton.always,
+          style: ChimeStyle(icons: {ChimeKind.success: Icon(Icons.star)}, closeIcon: Icon(Icons.remove), closeSize: 30),
+        ),
+      ),
+    );
+    controller.show(
+      const Chime(
+        title: 'Saved',
+        kind: ChimeKind.success,
+        persistent: true,
+        style: ChimeStyle(icons: {ChimeKind.error: Icon(Icons.bolt)}),
+      ),
+    );
+    await tester.settle();
+    expect(find.byIcon(Icons.star), findsOneWidget);
+    expect(tester.getSize(find.byIcon(Icons.remove)), const Size.square(30));
+    await tester.tap(find.byIcon(Icons.remove));
+    await tester.settle();
+    expect(find.text('Saved'), findsNothing);
+  });
+
+  testWidgets('the controller keeps working when another StackChime takes it over', (tester) async {
+    final controller = StackChimeController();
+    addTearDown(controller.dispose);
+    for (final key in ['old', 'new']) {
+      await tester.pumpWidget(KeyedSubtree(key: ValueKey(key), child: app(controller: controller)));
+    }
+    controller.show(const Chime(title: 'Still here'));
+    await tester.settle();
+    expect(find.text('Still here'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    expect(controller.isPaused, isTrue);
+  });
 }

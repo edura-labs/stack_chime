@@ -84,7 +84,7 @@ class _StackChimeState extends State<StackChime> with TickerProviderStateMixin {
     _controller = widget.controller ?? (_own = StackChimeController());
     _controller
       ..addListener(_sync)
-      .._attach(_options);
+      .._attach(this, _options);
     _lifecycle = AppLifecycleListener(
       onStateChange: (state) => _controller._hold(
         _Hold.background,
@@ -111,7 +111,7 @@ class _StackChimeState extends State<StackChime> with TickerProviderStateMixin {
     if (old.controller != widget.controller) {
       _controller
         ..removeListener(_sync)
-        .._detach();
+        .._detach(this);
       final gone = _slots.toList();
       SchedulerBinding.instance.addPostFrameCallback((_) {
         for (final slot in gone) {
@@ -129,7 +129,7 @@ class _StackChimeState extends State<StackChime> with TickerProviderStateMixin {
       _controller._hold(_Hold.assistive, MediaQuery.maybeAccessibleNavigationOf(context) ?? false);
     }
     if (old.controller != widget.controller || old.options != _options) {
-      _controller._attach(_options);
+      _controller._attach(this, _options);
       _merge();
     }
   }
@@ -142,7 +142,7 @@ class _StackChimeState extends State<StackChime> with TickerProviderStateMixin {
     _lifecycle.dispose();
     _controller
       ..removeListener(_sync)
-      .._detach();
+      .._detach(this);
     _own?.dispose();
     for (final slot in _slots) {
       slot.dispose();

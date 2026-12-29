@@ -25,6 +25,7 @@ class _DefaultCard extends StatelessWidget {
     final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
     final below = hasButtons && (scale > 1.375 || MediaQuery.sizeOf(context).width / scale < 280);
     final spacing = style.spacing!;
+    final icon = chime.icon ?? style.icons?[chime.kind];
 
     final buttons = [
       if (action != null)
@@ -43,7 +44,12 @@ class _DefaultCard extends StatelessWidget {
           onPressed: details.dismiss,
           focusColor: style.focusColor!,
           semanticLabel: labels.dismiss,
-          child: _Glyph.close(color: style.closeColor!, size: 18),
+          child: style.closeIcon == null
+              ? _Glyph.close(color: style.closeColor!, size: style.closeSize!)
+              : IconTheme(
+                  data: IconThemeData(color: style.closeColor, size: style.closeSize),
+                  child: style.closeIcon!,
+                ),
         ),
     ];
 
@@ -52,7 +58,7 @@ class _DefaultCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (chime.title != null) Text(chime.title!, style: style.titleStyle),
-        if (chime.title != null && chime.message != null) const SizedBox(height: 2),
+        if (chime.title != null && chime.message != null) SizedBox(height: style.textSpacing),
         if (chime.message != null)
           Text(chime.message!, style: chime.title == null ? style.titleStyle : style.messageStyle),
       ],
@@ -68,12 +74,12 @@ class _DefaultCard extends StatelessWidget {
             child: AnimatedSwitcher(
               duration: fade,
               child: KeyedSubtree(
-                key: ValueKey(chime.icon ?? chime.kind),
-                child: chime.icon == null
+                key: ValueKey(icon ?? chime.kind),
+                child: icon == null
                     ? _Glyph(kind: chime.kind, color: style.colorOf(chime.kind)!, size: style.iconSize!)
                     : IconTheme(
                         data: IconThemeData(color: style.colorOf(chime.kind), size: style.iconSize),
-                        child: chime.icon!,
+                        child: icon,
                       ),
               ),
             ),

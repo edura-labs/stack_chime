@@ -1,3 +1,9 @@
+## 0.2.0
+
+- `ChimeStyle` takes `icons` by kind, `closeIcon`, `closeSize` and `textSpacing`.
+- Fixed: no toast showed after one `StackChime` was replaced by another with the same controller.
+- The README shows recordings from the iPhone simulator, in light and dark mode.
+
 ## 0.1.0
 
 First release.
